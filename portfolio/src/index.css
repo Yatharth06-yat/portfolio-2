@@ -28,8 +28,8 @@
 
   /* Layout */
   --site-max-width: 1380px;
-  --section-pad-y: clamp(5rem, 8vw, 8.5rem);
-  --container-pad-x: clamp(1.25rem, 4.5vw, 3.5rem);
+  --section-pad-y: clamp(3.5rem, 7vw, 8rem);
+  --container-pad-x: clamp(1rem, 4vw, 3.5rem);
 
   /* Borders & Shadows */
   --border-thick: 2px solid #191919;
@@ -417,4 +417,184 @@ button {
   border-radius: 50%;
   background-color: var(--color-blue);
   box-shadow: 0 0 6px var(--color-blue);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT GRIDS & MOBILE POLISH
+   ========================================================================== */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.hero-visual-stage {
+  position: relative;
+  width: 100%;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-tag-1 {
+  position: absolute;
+  top: 15px;
+  left: 10px;
+  z-index: 4;
+  transform: rotate(-4deg);
+}
+
+.hero-tag-2 {
+  position: absolute;
+  bottom: 20px;
+  right: 0px;
+  z-index: 4;
+  transform: rotate(5deg);
+}
+
+.hero-tag-3 {
+  position: absolute;
+  bottom: 10px;
+  left: -10px;
+  z-index: 4;
+  transform: rotate(-2deg);
+}
+
+.about-cgpa-badge {
+  position: absolute;
+  top: -15px;
+  right: -12px;
+  z-index: 3;
+  transform: rotate(4deg);
+}
+
+.id-pass-profile {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.id-pass-photo {
+  width: 96px;
+  height: 110px;
+}
+
+.id-pass-card {
+  padding: 1.2rem 1.35rem 1.35rem;
+}
+
+@media (max-width: 960px) {
+  .hero-grid,
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual-stage {
+    min-height: 370px;
+    margin-top: 1rem;
+  }
+
+  .about-visual-wrap {
+    max-width: 440px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .flow-heading {
+    font-size: clamp(2rem, 8.5vw, 2.75rem);
+  }
+
+  .btn-cta-blue,
+  .btn-cta-black,
+  .btn-pill-outline {
+    padding: 0.78rem 1.35rem;
+    font-size: 0.78rem;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .hero-visual-stage {
+    min-height: 320px;
+  }
+
+  .hero-tag-1 {
+    top: 4px;
+    left: 4px;
+    padding: 5px 10px !important;
+    font-size: 0.65rem !important;
+  }
+
+  .hero-tag-2 {
+    bottom: 6px;
+    right: 4px;
+    padding: 5px 10px !important;
+    font-size: 0.65rem !important;
+  }
+
+  .hero-tag-3 {
+    bottom: 6px;
+    left: 4px;
+    padding: 5px 10px !important;
+    font-size: 0.65rem !important;
+  }
+
+  .about-cgpa-badge {
+    top: -10px;
+    right: 6px;
+    padding: 5px 11px !important;
+    font-size: 0.68rem !important;
+  }
+
+  .sticky-flow-pill {
+    bottom: 14px;
+    padding: 9px 16px;
+    font-size: 0.72rem;
+    gap: 8px;
+    max-width: calc(100vw - 24px);
+    white-space: nowrap;
+  }
+
+  .project-stage-dark {
+    padding: 2.75rem 0;
+  }
+
+  .project-lane-fast {
+    gap: 1.15rem;
+  }
+
+  .id-pass-card {
+    padding: 1rem 1rem 1.15rem;
+    transform: rotate(-0.8deg) !important;
+  }
+
+  .id-pass-profile {
+    grid-template-columns: 76px 1fr;
+    gap: 10px;
+  }
+
+  .id-pass-photo {
+    width: 76px;
+    height: 92px;
+  }
 }

@@ -62,7 +62,7 @@ export default function Journey() {
         {/* Horizontal Flowing Cards with Dotted Connection Line */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
           gap: '1.5rem'
         }}>
           {chapters.map((ch, idx) => (
@@ -72,7 +72,7 @@ export default function Journey() {
                 backgroundColor: '#FFFFFF',
                 border: '2.5px solid #191919',
                 borderRadius: 'var(--radius-lg)',
-                padding: '2rem 1.75rem',
+                padding: 'clamp(1.25rem, 3vw, 2rem) clamp(1.15rem, 3vw, 1.75rem)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',

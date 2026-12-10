@@ -81,19 +81,19 @@ export default function Timeline() {
         {/* Timeline Path with Yellow Blocks & Circular Markers */}
         <div style={{
           position: 'relative',
-          paddingLeft: 'clamp(1.5rem, 4vw, 3rem)',
+          paddingLeft: 'clamp(1.25rem, 4vw, 3rem)',
           borderLeft: '3px solid #191919',
           display: 'flex',
           flexDirection: 'column',
-          gap: '2.5rem',
-          marginBottom: '5rem'
+          gap: 'clamp(1.5rem, 3.5vw, 2.5rem)',
+          marginBottom: 'clamp(3rem, 6vw, 5rem)'
         }}>
           {timelineItems.map((item, idx) => (
             <div key={idx} style={{ position: 'relative' }}>
               {/* Circular Marker */}
               <div style={{
                 position: 'absolute',
-                left: 'calc(-1 * clamp(1.5rem, 4vw, 3rem) - 10px)',
+                left: 'calc(-1 * clamp(1.25rem, 4vw, 3rem) - 10px)',
                 top: '24px',
                 width: '18px',
                 height: '18px',
@@ -108,7 +108,7 @@ export default function Timeline() {
                 backgroundColor: '#FFFFFF',
                 border: '2.5px solid #191919',
                 borderRadius: 'var(--radius-md)',
-                padding: '1.75rem 2rem',
+                padding: 'clamp(1.15rem, 3vw, 1.75rem) clamp(1.1rem, 3.5vw, 2rem)',
                 boxShadow: '6px 6px 0 #191919',
                 transition: 'all 0.2s ease'
               }}>
@@ -183,7 +183,7 @@ export default function Timeline() {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 230px), 1fr))',
             gap: '1.25rem'
           }}>
             {CERTIFICATES.map((cert, cIdx) => (
@@ -264,7 +264,7 @@ export default function Timeline() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '2rem'
+            padding: 'clamp(0.75rem, 3vw, 2rem)'
           }}
         >
           <div

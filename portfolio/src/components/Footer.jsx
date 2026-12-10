@@ -129,10 +129,10 @@ export default function Footer() {
       {/* ========================================================
           STANDARD FOOTER LINKS & COLOPHON
       ======================================================== */}
-      <div className="container" style={{ paddingTop: '3rem', paddingBottom: '3.5rem' }}>
+      <div className="container" style={{ paddingTop: '3rem', paddingBottom: '5.5rem' }}>
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
           gap: '2.5rem',
           marginBottom: '3rem'
         }}>

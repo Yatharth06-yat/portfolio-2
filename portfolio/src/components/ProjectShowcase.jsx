@@ -61,13 +61,13 @@ export default function ProjectShowcase() {
         key={`${proj.id}-${index}`}
         className="editorial-project-card"
         style={{
-          width: 'clamp(310px, 86vw, 365px)',
+          width: 'clamp(275px, 80vw, 365px)',
           flexShrink: 0,
           backgroundColor: theme.bg,
           color: '#191919',
           border: `2.5px solid ${theme.border}`,
           borderRadius: 'var(--radius-lg)',
-          padding: '1.2rem',
+          padding: 'clamp(1rem, 2.5vw, 1.2rem)',
           boxShadow: '6px 6px 0px #000000',
           transform: `rotate(${rotateAngle})`,
           transition: 'transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, z-index 0.25s ease',
@@ -333,35 +333,42 @@ export default function ProjectShowcase() {
 
       {/* Video Demonstration Modal */}
       {activeVideo && (
-        <div style={{
-          position: 'fixed',
-          inset: 0,
-          backgroundColor: 'rgba(25, 25, 25, 0.9)',
-          backdropFilter: 'blur(8px)',
-          zIndex: 100000,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '2rem'
-        }}>
-          <div style={{
-            maxWidth: '850px',
-            width: '100%',
-            backgroundColor: '#191919',
-            border: '3px solid var(--color-yellow)',
-            borderRadius: 'var(--radius-md)',
-            overflow: 'hidden',
-            boxShadow: '10px 10px 0 #FFFDEB'
-          }}>
+        <div
+          onClick={() => setActiveVideo(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundColor: 'rgba(25, 25, 25, 0.9)',
+            backdropFilter: 'blur(8px)',
+            zIndex: 100000,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 'clamp(0.75rem, 3vw, 2rem)'
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              maxWidth: '850px',
+              width: '100%',
+              backgroundColor: '#191919',
+              border: '3px solid var(--color-yellow)',
+              borderRadius: 'var(--radius-md)',
+              overflow: 'hidden',
+              boxShadow: '8px 8px 0 #FFFDEB'
+            }}
+          >
             <div style={{
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              padding: '1rem 1.5rem',
+              gap: '8px',
+              padding: '0.85rem 1.1rem',
               borderBottom: '2px solid rgba(255,255,255,0.1)',
               color: '#FFFDEB',
               fontFamily: 'var(--font-mono)',
-              fontSize: '0.85rem'
+              fontSize: 'clamp(0.72rem, 2.5vw, 0.85rem)'
             }}>
               <span>{activeVideo.title} — Video Demonstration</span>
               <button

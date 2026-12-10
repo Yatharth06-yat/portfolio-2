@@ -66,7 +66,7 @@ export default function AlgorithmVisualizer() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
           <span style={{ fontSize: '0.72rem', color: '#B2B0A6' }}>Target:</span>
           <select
             value={target}
@@ -125,10 +125,11 @@ export default function AlgorithmVisualizer() {
       {/* Array Elements Visual Bar */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(16, 1fr)',
+        gridTemplateColumns: 'repeat(16, minmax(36px, 1fr))',
         gap: '3px',
         margin: '12px 0',
         overflowX: 'auto',
+        WebkitOverflowScrolling: 'touch',
         paddingBottom: '4px'
       }}>
         {array.map((val, idx) => {
@@ -185,7 +186,7 @@ export default function AlgorithmVisualizer() {
       {/* Status & Complexity Panel */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 170px), 1fr))',
         gap: '8px',
         backgroundColor: '#141414',
         padding: '8px 12px',

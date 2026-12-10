@@ -141,8 +141,8 @@ export default function SkillsLandscape() {
         {/* 4 Large Interactive Landscape Blocks */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '1.5rem'
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 270px), 1fr))',
+          gap: 'clamp(1rem, 2.5vw, 1.5rem)'
         }}>
           {landscapes.map((area, idx) => {
             const isHovered = activeArea === idx;
@@ -155,7 +155,7 @@ export default function SkillsLandscape() {
                   backgroundColor: '#FFFFFF',
                   border: isHovered ? '2.5px solid var(--color-blue)' : '2px solid #191919',
                   borderRadius: 'var(--radius-lg)',
-                  padding: '2rem 1.75rem',
+                  padding: 'clamp(1.25rem, 3vw, 2rem) clamp(1.1rem, 2.5vw, 1.75rem)',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',

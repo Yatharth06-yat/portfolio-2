@@ -13,34 +13,29 @@ export default function Hero() {
   return (
     <section id="home" className="dotted-bg" style={{
       position: 'relative',
-      minHeight: '92vh',
+      minHeight: 'clamp(620px, 88vh, 920px)',
       backgroundColor: 'var(--bg-cream)',
       display: 'flex',
       alignItems: 'center',
-      paddingTop: '6.5rem',
-      paddingBottom: '3.5rem',
+      paddingTop: 'clamp(5.25rem, 9vw, 6.5rem)',
+      paddingBottom: 'clamp(2.5rem, 5vw, 3.5rem)',
       overflow: 'hidden'
     }}>
       <div className="container" style={{ position: 'relative', zIndex: 2, width: '100%' }}>
         
         {/* Top Technical Metadata Capsule */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '2rem', flexWrap: 'wrap' }}>
-          <span className="badge-lavender">
-            <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: 'var(--color-blue)' }} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: 'clamp(1.25rem, 3vw, 2rem)', flexWrap: 'wrap' }}>
+          <span className="badge-lavender" style={{ fontSize: 'clamp(0.65rem, 2vw, 0.75rem)' }}>
+            <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: 'var(--color-blue)', flexShrink: 0 }} />
             AVAILABLE FOR OPPORTUNITIES
           </span>
-          <span className="badge-yellow">
+          <span className="badge-yellow" style={{ fontSize: 'clamp(0.65rem, 2vw, 0.75rem)' }}>
             MITS GWALIOR · 2024–2028 · CGPA 8.02
           </span>
         </div>
 
         {/* 2-Column Editorial Grid */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: '1.15fr 0.85fr',
-          gap: 'clamp(2rem, 4vw, 4rem)',
-          alignItems: 'center'
-        }}>
+        <div className="hero-grid">
           {/* Left Column: Monumental Mixed Typography */}
           <div>
             <div style={{
@@ -107,7 +102,7 @@ export default function Hero() {
           </div>
 
           {/* Right Column: Scaler-style Flat Composition (Abstract Circuit + Badges + Illustration) */}
-          <div style={{ position: 'relative', width: '100%', minHeight: '440px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div className="hero-visual-stage">
             
             {/* SVG Abstract Circuit & Coordinate Graphic */}
             <svg viewBox="0 0 420 420" width="100%" height="100%" style={{ position: 'absolute', inset: 0, zIndex: 1 }}>
@@ -131,9 +126,9 @@ export default function Hero() {
               backgroundColor: '#FFFFFF',
               border: '2.5px solid #191919',
               borderRadius: 'var(--radius-lg)',
-              padding: '1.5rem',
+              padding: 'clamp(1rem, 2.5vw, 1.5rem)',
               boxShadow: '8px 8px 0px #191919',
-              maxWidth: '320px',
+              maxWidth: 'clamp(240px, 70vw, 320px)',
               width: '100%'
             }}>
               {/* Photo */}
@@ -190,11 +185,7 @@ export default function Hero() {
             </div>
 
             {/* Floating Flat Tag 1: Neural Nets */}
-            <div style={{
-              position: 'absolute',
-              top: '15px',
-              left: '10px',
-              zIndex: 4,
+            <div className="hero-tag-1" style={{
               backgroundColor: 'var(--color-yellow)',
               border: '2px solid #191919',
               borderRadius: 'var(--radius-pill)',
@@ -202,18 +193,13 @@ export default function Hero() {
               fontFamily: 'var(--font-mono)',
               fontSize: '0.75rem',
               fontWeight: '800',
-              boxShadow: '4px 4px 0 #191919',
-              transform: 'rotate(-4deg)'
+              boxShadow: '4px 4px 0 #191919'
             }}>
               ⚡ MULTI-EXIT CNN
             </div>
 
             {/* Floating Flat Tag 2: TERRANEX Rover */}
-            <div style={{
-              position: 'absolute',
-              bottom: '20px',
-              right: '0px',
-              zIndex: 4,
+            <div className="hero-tag-2" style={{
               backgroundColor: 'var(--color-lavender)',
               border: '2px solid #191919',
               borderRadius: 'var(--radius-pill)',
@@ -221,18 +207,13 @@ export default function Hero() {
               fontFamily: 'var(--font-mono)',
               fontSize: '0.75rem',
               fontWeight: '800',
-              boxShadow: '4px 4px 0 #191919',
-              transform: 'rotate(5deg)'
+              boxShadow: '4px 4px 0 #191919'
             }}>
               🏆 TERRANEX ROVER
             </div>
 
             {/* Floating Flat Tag 3: C++ & DSA */}
-            <div style={{
-              position: 'absolute',
-              bottom: '10px',
-              left: '-10px',
-              zIndex: 4,
+            <div className="hero-tag-3" style={{
               backgroundColor: '#191919',
               color: '#FFFDEB',
               border: '2px solid #191919',
@@ -241,8 +222,7 @@ export default function Hero() {
               fontFamily: 'var(--font-mono)',
               fontSize: '0.75rem',
               fontWeight: '700',
-              boxShadow: '4px 4px 0 var(--color-blue)',
-              transform: 'rotate(-2deg)'
+              boxShadow: '4px 4px 0 var(--color-blue)'
             }}>
               &lt;/&gt; C++ / DSA / O(log N)
             </div>

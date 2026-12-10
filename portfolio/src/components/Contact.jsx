@@ -38,12 +38,7 @@ export default function Contact() {
           </span>
         </div>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: 'clamp(2.5rem, 5vw, 4.5rem)',
-          alignItems: 'center'
-        }}>
+        <div className="contact-grid">
           {/* Left Column: Bold Headline & Form */}
           <div>
             <h2 style={{
@@ -256,6 +251,7 @@ export default function Contact() {
 
             {/* Floating Tilted ID Card Badge Panel */}
             <div
+              className="id-pass-card"
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
               style={{
@@ -266,10 +262,9 @@ export default function Contact() {
                 color: '#191919',
                 border: '3px solid #191919',
                 borderRadius: '20px',
-                padding: '1.2rem 1.35rem 1.35rem',
                 boxShadow: isHovered
-                  ? '13px 13px 0px var(--color-lavender), 13px 13px 0px 3px #191919'
-                  : '9px 9px 0px var(--color-lavender), 9px 9px 0px 3px #191919',
+                  ? '10px 10px 0px var(--color-lavender), 10px 10px 0px 3px #191919'
+                  : '7px 7px 0px var(--color-lavender), 7px 7px 0px 3px #191919',
                 transform: isHovered ? 'rotate(0deg) translateY(-4px)' : 'rotate(-1.5deg)',
                 transition: 'transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease',
                 position: 'relative',
@@ -290,6 +285,8 @@ export default function Contact() {
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '6px',
                 borderBottom: '2px solid #191919',
                 paddingBottom: '8px',
                 marginBottom: '12px'
@@ -320,29 +317,29 @@ export default function Contact() {
               </div>
 
               {/* Photo & Identity Section with Dotted Matrix Background */}
-              <div style={{
-                display: 'grid',
-                gridTemplateColumns: '96px 1fr',
-                gap: '12px',
-                alignItems: 'center',
-                backgroundColor: '#FFFFFF',
-                border: '2px solid #191919',
-                borderRadius: 'var(--radius-md)',
-                padding: '10px',
-                marginBottom: '12px',
-                backgroundImage: 'radial-gradient(rgba(25, 25, 25, 0.28) 1.2px, transparent 1.2px)',
-                backgroundSize: '9px 9px'
-              }}>
-                {/* Yatharth Photo */}
-                <div style={{
-                  width: '96px',
-                  height: '110px',
+              <div
+                className="id-pass-profile"
+                style={{
+                  backgroundColor: '#FFFFFF',
                   border: '2px solid #191919',
-                  borderRadius: 'var(--radius-sm)',
-                  overflow: 'hidden',
-                  boxShadow: '3px 3px 0 #191919',
-                  backgroundColor: 'var(--bg-cream)'
-                }}>
+                  borderRadius: 'var(--radius-md)',
+                  padding: '10px',
+                  marginBottom: '12px',
+                  backgroundImage: 'radial-gradient(rgba(25, 25, 25, 0.28) 1.2px, transparent 1.2px)',
+                  backgroundSize: '9px 9px'
+                }}
+              >
+                {/* Yatharth Photo */}
+                <div
+                  className="id-pass-photo"
+                  style={{
+                    border: '2px solid #191919',
+                    borderRadius: 'var(--radius-sm)',
+                    overflow: 'hidden',
+                    boxShadow: '3px 3px 0 #191919',
+                    backgroundColor: 'var(--bg-cream)'
+                  }}
+                >
                   <img
                     src={yatharthPhoto}
                     alt="Yatharth Gupta"
@@ -378,7 +375,7 @@ export default function Contact() {
                   <div style={{
                     fontFamily: 'var(--font-heading)',
                     fontWeight: '900',
-                    fontSize: '1.3rem',
+                    fontSize: 'clamp(1.05rem, 4vw, 1.3rem)',
                     lineHeight: '1.1',
                     color: '#191919',
                     letterSpacing: '-0.02em',
@@ -452,6 +449,7 @@ export default function Contact() {
               <div style={{
                 display: 'flex',
                 justifyContent: 'center',
+                flexWrap: 'wrap',
                 gap: '8px',
                 margin: '10px 0'
               }}>

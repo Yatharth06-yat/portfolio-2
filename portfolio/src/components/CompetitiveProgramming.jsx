@@ -61,7 +61,7 @@ export default function CompetitiveProgramming() {
             </span>
           </h2>
           <p style={{ fontSize: '0.98rem', color: '#B2B0A6', lineHeight: '1.55', maxWidth: '620px' }}>
-            Competitive programming rigor in modern C++. Applying asymptotic runtime bounds ($O(\log N)$, $O(V+E)$) to solve challenging computational puzzles.
+            Competitive programming rigor in modern C++. Applying asymptotic runtime bounds (O(log N), O(V+E)) to solve challenging computational puzzles.
           </p>
         </div>
 
@@ -80,7 +80,7 @@ export default function CompetitiveProgramming() {
         {/* Compact Profile Links Cards */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
           gap: '1.25rem'
         }}>
           {handles.map((h, idx) => (

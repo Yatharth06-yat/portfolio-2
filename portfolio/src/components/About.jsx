@@ -21,22 +21,17 @@ export default function About() {
         </div>
 
         {/* 2-Column Asymmetric Composition */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: '0.85fr 1.15fr',
-          gap: 'clamp(2.5rem, 5vw, 4.5rem)',
-          alignItems: 'center'
-        }}>
+        <div className="about-grid">
           {/* Left Column: Asymmetric Editorial Photo Card & Floating Labels */}
-          <div style={{ position: 'relative' }}>
+          <div className="about-visual-wrap" style={{ position: 'relative', paddingRight: '10px', paddingBottom: '10px' }}>
             
             {/* Background offset decorative box */}
             <div style={{
               position: 'absolute',
-              top: '14px',
-              left: '14px',
-              width: '100%',
-              height: '100%',
+              top: '10px',
+              left: '10px',
+              right: '0',
+              bottom: '0',
               backgroundColor: 'var(--color-lavender)',
               border: '2px solid #191919',
               borderRadius: 'var(--radius-lg)',
@@ -50,7 +45,7 @@ export default function About() {
               backgroundColor: '#FFFFFF',
               border: '2.5px solid #191919',
               borderRadius: 'var(--radius-lg)',
-              padding: '1.25rem',
+              padding: 'clamp(0.85rem, 2.5vw, 1.25rem)',
               boxShadow: '6px 6px 0 #191919'
             }}>
               <div style={{
@@ -72,7 +67,9 @@ export default function About() {
                 marginTop: '1rem',
                 display: 'flex',
                 justifyContent: 'space-between',
-                alignItems: 'center'
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '8px'
               }}>
                 <div>
                   <div style={{ fontFamily: 'var(--font-sans)', fontWeight: '800', fontSize: '1.1rem', color: '#191919' }}>
@@ -98,11 +95,7 @@ export default function About() {
             </div>
 
             {/* Floating Lavender Label Top-Right */}
-            <div style={{
-              position: 'absolute',
-              top: '-15px',
-              right: '-12px',
-              zIndex: 3,
+            <div className="about-cgpa-badge" style={{
               backgroundColor: 'var(--color-yellow)',
               border: '2px solid #191919',
               borderRadius: 'var(--radius-pill)',
@@ -110,8 +103,7 @@ export default function About() {
               fontFamily: 'var(--font-mono)',
               fontSize: '0.75rem',
               fontWeight: '800',
-              boxShadow: '3px 3px 0 #191919',
-              transform: 'rotate(4deg)'
+              boxShadow: '3px 3px 0 #191919'
             }}>
               CGPA: 8.02 / 10
             </div>
@@ -140,9 +132,9 @@ export default function About() {
             {/* 4 Academic Spec Badges Grid */}
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(2, 1fr)',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))',
               gap: '12px',
-              marginBottom: '2.5rem'
+              marginBottom: '2.25rem'
             }}>
               {credentials.map((c, idx) => (
                 <div

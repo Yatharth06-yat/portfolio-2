@@ -140,10 +140,12 @@ export default function IllustrationStrip() {
       {/* Horizontal Strip */}
       <div style={{
         display: 'flex',
-        gap: '2rem',
+        gap: 'clamp(1rem, 2.5vw, 2rem)',
         overflowX: 'auto',
-        paddingLeft: 'max(1.5rem, calc((100vw - var(--site-max-width)) / 2))',
-        paddingRight: '1.5rem',
+        WebkitOverflowScrolling: 'touch',
+        scrollSnapType: 'x proximity',
+        paddingLeft: 'max(1rem, calc((100vw - var(--site-max-width)) / 2))',
+        paddingRight: '1rem',
         paddingBottom: '1rem',
         scrollbarWidth: 'none'
       }}>
@@ -151,11 +153,12 @@ export default function IllustrationStrip() {
           <div
             key={idx}
             style={{
-              flex: '0 0 220px',
+              flex: '0 0 clamp(185px, 58vw, 220px)',
+              scrollSnapAlign: 'start',
               backgroundColor: '#FFFFFF',
               border: '2px solid #171717',
               borderRadius: 'var(--radius-md)',
-              padding: '1.5rem 1rem',
+              padding: 'clamp(1.1rem, 2.5vw, 1.5rem) 0.9rem',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',

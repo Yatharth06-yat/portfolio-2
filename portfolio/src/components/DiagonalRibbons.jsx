@@ -16,10 +16,10 @@ export default function DiagonalRibbons() {
   return (
     <section style={{
       position: 'relative',
-      padding: '4rem 0',
+      padding: 'clamp(2.5rem, 5vw, 4rem) 0',
       overflow: 'hidden',
       backgroundColor: 'var(--bg-cream)',
-      margin: '2rem 0'
+      margin: 'clamp(0.75rem, 2vw, 2rem) 0'
     }}>
       {/* Container to hold intersecting ribbons */}
       <div style={{ position: 'relative', width: '100%', minHeight: '160px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -112,12 +112,12 @@ export default function DiagonalRibbons() {
         <div style={{
           position: 'relative',
           zIndex: 10,
-          width: '136px',
-          height: '136px',
+          width: 'clamp(108px, 24vw, 136px)',
+          height: 'clamp(108px, 24vw, 136px)',
           borderRadius: '50%',
           backgroundColor: '#FFFDEB',
           border: '3px solid #191919',
-          boxShadow: '6px 6px 0 #191919',
+          boxShadow: '5px 5px 0 #191919',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -142,8 +142,8 @@ export default function DiagonalRibbons() {
 
           {/* Central Fixed Star Icon */}
           <div style={{
-            width: '46px',
-            height: '46px',
+            width: 'clamp(36px, 8vw, 46px)',
+            height: 'clamp(36px, 8vw, 46px)',
             borderRadius: '50%',
             backgroundColor: 'var(--color-yellow)',
             border: '2px solid #191919',
